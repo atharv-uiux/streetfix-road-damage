@@ -46,3 +46,51 @@ StreetFix is a modern, responsive, and robust civic infrastructure reporting and
 
 ### Testing User and Admin Views
 You can toggle between **Citizen View** and **Admin View** seamlessly at any time using the quick role switch button in the top app bar or inside the Profile tab.
+## Screenshots
+
+### Citizen User Application
+
+| Splash Screen || Login Screen |
+| :---: | :---: | :---: |
+| ![Splash Screen](screenshots/splash-screen.png) |  | ![Login Screen](screenshots/login-screen.png) |
+
+| GPS Permission | Home Screen | Location Screen |
+| :---: | :---: | :---: |
+| ![GPS Permission](screenshots/gps-permission.png) | ![Home Screen](screenshots/home-screen.png) | ![Location Screen](screenshots/location-screen.png) |
+
+| Report Photo Capture | Report Preview Submit | Submission Confirmation |
+| :---: | :---: | :---: |
+| ![Report Photo Capture](screenshots/report-photo-capture.png) | ![Report Preview Submit](screenshots/report-preview-submit.png) | ![Submission Confirmation](screenshots/submission-confirmation.png) |
+
+| My Reports | Complaint Details | Notifications |
+| :---: | :---: | :---: |
+| ![My Reports](screenshots/my-reports.png) | ![Complaint Details](screenshots/complaint-details.png) | ![Notifications](screenshots/notifications.png) |
+
+| User Profile | App Installation Scan | App Installation Complete |
+| :---: | :---: | :---: |
+| ![User Profile](screenshots/user-profile.png) | ![App Installation Scan](screenshots/app-installation-scan.png) | ![App Installation Complete](screenshots/app-installation-complete.png) |
+
+### Municipal Admin Command Center
+
+| Admin Login | Admin Dashboard | Admin Dashboard Overview |
+| :---: | :---: | :---: |
+| ![Admin Login](screenshots/admin-login.png) | ![Admin Dashboard](screenshots/admin-dashboard.png) | ![Admin Dashboard Overview](screenshots/admin-dashboard-overview.png) |
+
+| Admin Dashboard KPIs | Admin Complaints List | Admin Review Complaint Left |
+| :---: | :---: | :---: |
+| ![Admin Dashboard KPIs](screenshots/admin-dashboard-kpis.png) | ![Admin Complaints List](screenshots/admin-complaints-list.png) | ![Admin Review Complaint Left](screenshots/admin-review-complaint-left.png) |
+
+| Admin Review Complaint Right | Admin Complaint Tracking | Admin Damage Map |
+| :---: | :---: | :---: |
+| ![Admin Review Complaint Right](screenshots/admin-review-complaint-right.png) | ![Admin Complaint Tracking](screenshots/admin-complaint-tracking.png) | ![Admin Damage Map](screenshots/admin-damage-map.png) |
+
+| Admin GIS Map View | Admin Repair Teams | Admin Users |
+| :---: | :---: | :---: |
+| ![Admin GIS Map View](screenshots/admin-gis-map-view.png) | ![Admin Repair Teams](screenshots/admin-repair-teams.png) | ![Admin Users](screenshots/admin-users.png) |
+
+| Admin Weekly Trend |
+| :---: |
+| ![Admin Weekly Trend](screenshots/admin-weekly-trend.png) |
+```[cite: 2]
+
+`screenshots/` folder GitHub var push zala ahe ka, ki adhi folder push karaycha ahe?
