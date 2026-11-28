@@ -1,0 +1,75 @@
+
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isLoggedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isLoggedIn() &&
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
+    function isOwner(uid) {
+      return isLoggedIn() && request.auth.uid == uid;
+    }
+
+    // CITIZEN USERS
+    match /users/{uid} {
+      allow read: if isOwner(uid) || isAdmin();
+
+      allow create: if isOwner(uid)
+        && request.resource.data.role == 'user';
+
+      allow update: if isAdmin() ||
+        (isOwner(uid) &&
+         request.resource.data.role == resource.data.role);
+
+      allow delete: if isAdmin();
+    }
+
+    // ADMIN ACCOUNTS
+    match /admins/{adminUid} {
+      allow get: if isLoggedIn() &&
+        (request.auth.uid == adminUid || isAdmin());
+
+      allow list: if isAdmin();
+
+      // Admin accounts must be created securely
+      // through Firebase Console or Admin SDK.
+      allow create, update, delete: if false;
+    }
+
+    // ROAD REPORTS
+    match /reports/{reportId} {
+      allow read: if isAdmin() ||
+        (isLoggedIn() && resource.data.userId == request.auth.uid);
+
+      allow create: if isLoggedIn() &&
+        request.resource.data.userId == request.auth.uid;
+
+      allow update, delete: if isAdmin();
+    }
+
+    // NOTIFICATIONS
+    match /notifications/{notificationId} {
+      allow read: if isAdmin() ||
+        (isLoggedIn() && resource.data.userId == request.auth.uid);
+
+      allow create: if isAdmin() ||
+        (isLoggedIn() &&
+         request.resource.data.userId == request.auth.uid);
+
+      allow update, delete: if isAdmin() ||
+        (isLoggedIn() && resource.data.userId == request.auth.uid);
+    }
+
+    // REPAIR TEAMS
+    match /repairTeams/{teamId} {
+      allow read, write: if isAdmin();
+    }
+  }
+}

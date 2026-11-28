@@ -1,0 +1,90 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile document storing account metadata and role",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "fullName": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "role": { "type": "string", "enum": ["user", "admin"] },
+        "profileImage": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()" }
+      },
+      "required": ["uid", "fullName", "email", "role"]
+    },
+    "Report": {
+      "title": "Report",
+      "description": "Road damage report filed by a user and managed by admins",
+      "type": "object",
+      "properties": {
+        "reportId": { "type": "string" },
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "userEmail": { "type": "string" },
+        "photoUrl": { "type": "string" },
+        "description": { "type": "string" },
+        "category": { "type": "string" },
+        "severity": { "type": "string", "enum": ["Low", "Medium", "High"] },
+        "latitude": { "type": "number" },
+        "longitude": { "type": "number" },
+        "address": { "type": "string" },
+        "status": { "type": "string", "enum": ["Reported", "In Progress", "Resolved"] },
+        "assignedTeamId": { "type": "string" },
+        "assignedTeamName": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()" }
+      },
+      "required": ["reportId", "userId", "description", "severity", "status"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "User notifications for report status changes and announcements",
+      "type": "object",
+      "properties": {
+        "notificationId": { "type": "string" },
+        "userId": { "type": "string" },
+        "reportId": { "type": "string" },
+        "title": { "type": "string" },
+        "message": { "type": "string" },
+        "isRead": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()" }
+      },
+      "required": ["notificationId", "userId", "title", "message", "isRead"]
+    },
+    "RepairTeam": {
+      "title": "RepairTeam",
+      "description": "Municipal or public works repair teams handling road fixes",
+      "type": "object",
+      "properties": {
+        "teamId": { "type": "string" },
+        "teamName": { "type": "string" },
+        "contactNumber": { "type": "string" },
+        "assignedReports": { "type": "number" },
+        "status": { "type": "string", "enum": ["Available", "On Site", "Busy"] },
+        "createdAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()" }
+      },
+      "required": ["teamId", "teamName", "contactNumber", "status"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User account documents stored by uid"
+    },
+    "/reports/{reportId}": {
+      "schema": "Report",
+      "description": "Public road damage reports"
+    },
+    "/notifications/{notificationId}": {
+      "schema": "Notification",
+      "description": "Notifications targetable by user ID"
+    },
+    "/repairTeams/{teamId}": {
+      "schema": "RepairTeam",
+      "description": "Repair teams managed by system administrators"
+    }
+  }
+}

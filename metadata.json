@@ -1,0 +1,6 @@
+{
+  "name": "StreetFix",
+  "description": "Road damage reporting and management system. Report, track, and fix road issues with live location, photos, real-time status updates, and admin dashboard.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

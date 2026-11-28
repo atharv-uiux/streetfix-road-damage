@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "563682040643",
+    "project_id": "streetfix-7672f",
+    "storage_bucket": "streetfix-7672f.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:563682040643:android:271ac26f150de26b14adf6",
+        "android_client_info": {
+          "package_name": "com.aistudio.streetfix.rdmpts"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBp5IILc8j56Xy1e9iKIwaRqEpsE7WL53Q"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,0 +1,8 @@
+{
+  "firestore": [
+    {
+      "database": "ai-studio-android-streetfi-e51378cf-bc6e-4a36-b09e-c180fb3d7c40",
+      "rules": "firestore.rules"
+    }
+  ]
+}
