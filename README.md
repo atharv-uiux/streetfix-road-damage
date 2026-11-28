@@ -66,7 +66,7 @@ Road infrastructure issues such as potholes, broken pavements, surface cracks, d
 
 | User Login (Screen 1) | User Login (Screen 2) | Citizen Home Screen |
 | :---: | :---: | :---: |
-| ![User Login Screen 1](screenshots/01_login_screen.png) | ![User Login Screen 2](screenshots/userlogin.jpeg) | ![Citizen Home](screenshots/06_citizen_home_screen.png) |
+| ![User Login Screen 1](screenshots/01_login_screen.png) | ![User Login Screen 2](screenshots/userlogin.jpg) | ![Citizen Home](screenshots/06_citizen_home_screen.png) |
 
 | User Profile |
 | :---: |
