@@ -1,94 +1,117 @@
-# StreetFix – Report, Track, Fixed
+# StreetFix – Road Damage Complaint System
 
-StreetFix is a modern, responsive, and robust civic infrastructure reporting and road damage management Android application built with Kotlin, Jetpack Compose, and Material Design 3, backed by Firebase Cloud Firestore and Authentication.
+A dual-interface civic infrastructure reporting and municipal resolution platform built with an **Android mobile application (Java & XML)** for citizens and an **administrator command/dashboard interface** backed by **Firebase Authentication, Cloud Firestore, and Firebase Cloud Storage**.
 
-## Features Overview
+---
 
-### 1. Citizen User Application
-- **Live Splash Screen**: Brand animation with tagline "Report. Track. Fixed." and road repair illustration.
-- **Flexible Authentication**: Google Sign-In with Credential Manager, email/password registration, and phone OTP verification flow.
-- **Home Dashboard**: Quick overview cards (My Reports, In Progress, Fixed), prominent "Report Road Damage" action, and recent complaints list.
-- **5-Step Damage Reporting Wizard**:
-  - **Step 1: Photo**: Camera capture or gallery selection with immediate photo preview and retake option.
-  - **Step 2: Location**: Automated high-precision GPS detection via `FusedLocationProviderClient`, geocoded street address, interactive coordinates adjustment, and vector road map preview.
-  - **Step 3: Details**: Category selection (Pothole, Road Crack, Broken Sign, Drainage, etc.), severity rating (Low, Medium, High), and detailed description.
-  - **Step 4: Preview & Submit**: Comprehensive review of all inputs before submission.
-  - **Step 5: Confirmation**: Success animation with unique Tracking ID (#SFX-XXXX).
-- **My Reports**: Searchable and filterable archive with status chips (Reported, In Progress, Resolved).
-- **Report Details**: Real-time status timeline (Reported -> In Progress -> Resolved), photos, GPS coordinates, and assigned municipal repair crew details.
-- **Notifications**: Updates delivered when report status changes or repair teams are dispatched.
-- **User Profile**: Account management, civic report stats, Help & Support, and demo role switcher.
+## 📌 Overview
 
-### 2. Municipal Admin Command Center
-- **Executive Dashboard**: Real-time KPIs (Total, Reported, In Progress, Resolved, Severity Breakdown).
-- **Interactive Visualizations**:
-  - **Severity Doughnut Chart**: High (Red), Medium (Orange), Low (Green).
-  - **Weekly Damage Trend Line Chart**: Dynamic curve showing inflow of daily citizen reports.
-- **Complaints Management**: Search by ID, street name, or reporter with dual-axis filtering by status and severity.
-- **Complaint Details & Dispatch**: Full citizen details, damage photo, GPS coordinates, repair unit assignment dialog, supervisor dispatch notes, and 1-tap status updates.
-- **GIS Damage Map View**: Stylized city map canvas with color-coded severity markers and tap-to-inspect bottom cards.
-- **Repair Teams Management**: Manage specialized road maintenance units (Alpha Rapid Repair, Drainage Specialists) with contact info and assignment tracking.
-- **User Management**: View registered citizens and system administrators.
+Road infrastructure issues such as potholes, broken pavements, surface cracks, drainage/flooding, and damaged street fixtures create safety hazards and commuter delays. Manual complaint registers or uncoordinated phone calls make tracking and prioritization difficult for municipal authorities.
 
-## Getting Started
+**StreetFix** bridges citizens and municipal repair teams by enabling location-aware photo reporting, severity tagging, live status tracking, GIS map visualization, and repair crew dispatch.
 
-### Prerequisites
-- Android Studio Ladybug (2024.2+) or later.
-- JDK 17 or later.
-- Android SDK Platform 34 or higher.
+---
 
-### Running in Android Studio
-1. Clone or extract the project.
-2. Open Android Studio and select **Open**, navigating to the project directory.
-3. Gradle will automatically sync all dependencies.
-4. Select an Android emulator (API 34+) or connected physical device.
-5. Click the green **Run (Play)** button or press `Shift + F10`.
+## 🛠️ Tech Stack
 
-### Testing User and Admin Views
-You can toggle between **Citizen View** and **Admin View** seamlessly at any time using the quick role switch button in the top app bar or inside the Profile tab.
-## Screenshots
+* **Mobile Frontend:** Android (Java, XML)
+* **Backend & Auth:** Firebase Authentication (Login / OTP verification)
+* **Database:** Firebase Cloud Firestore (NoSQL document collections)
+* **Media Storage:** Firebase Cloud Storage (Road damage photographs)
+* **IDE:** Android Studio (JDK)
 
-### Citizen User Application
+---
 
-| Splash Screen || Login Screen |
+## ✨ Key Features
+
+### Citizen Mobile App
+* **User Authentication:** Sign up / log in with OTP verification and profile management.
+* **4-Step Road Damage Reporting:**
+  1. Capture photo via camera or select from gallery.
+  2. Automatically fetch GPS coordinates (latitude/longitude) and detected street address.
+  3. Select damage category (e.g., *Pothole, Road Crack, Drainage / Flooding, Broken Sign, Street Light, Damaged Curb, Debris / Hazard*), severity level (*Low, Medium, High*), and description.
+  4. Preview details, submit complaint, and receive a tracking ID.
+* **Complaint Tracking & History:** View submitted complaints in **My Reports**, filter by status (*Reported, In Progress, Resolved*), and inspect report details.
+* **Real-Time Notifications:** Receive updates when a complaint is logged, assigned to a repair crew, or resolved.
+
+### Municipal Admin & Supervisor Interface
+* **Command Dashboard:** View real-time complaint counts, status overview (*Total, Reported, In Progress, Resolved*), severity breakdown (*High, Medium, Low*), and damage inflow trends.
+* **Complaint Management:** Search and filter complaints by ID, street, reporter, status, or severity, and review full complaint evidence.
+* **GIS Damage Map:** Visualize reported damage locations on a map with severity/category legends.
+* **Repair Teams & User Management:** Manage municipal repair units (*On Site, Busy, Available*), assign crews with dispatch notes, update complaint statuses, and view registered accounts.
+
+---
+
+## 🗄️ Firestore Database Collections
+
+| Collection | Purpose |
+| :--- | :--- |
+| `admins` | Administrator accounts, roles, permissions, and login metadata |
+| `users` | Citizen reporter profiles and account status |
+| `reports` | Road damage complaints, GPS coordinates, photo URLs, severity, and status |
+| `repairTeams` | Municipal repair units, contact info, availability, and assigned reports |
+| `reportUpdates` | Audit/status history logs for complaint updates |
+| `notifications` | In-app notifications and read states |
+| `fcmTokens` | Device push-notification tokens |
+| `appSettings` | Global application configuration and maintenance mode |
+
+---
+
+## 📸 Application Screenshots
+
+### 1. App Installation, Splash & Login
+| App Install (Scan) | App Install (Complete) | Splash Screen |
 | :---: | :---: | :---: |
-| ![Splash Screen](screenshots/splash-screen.png) |  | ![Login Screen](screenshots/login-screen.png) |
+| ![App Install Scan](docs/screenshots/03_app_install_scan.png) | ![App Install Complete](docs/screenshots/04_app_install_complete.png) | ![Splash Screen](docs/screenshots/05_splash_screen.png) |
 
-| GPS Permission | Home Screen | Location Screen |
+| User Login | Citizen Home Screen | User Profile |
 | :---: | :---: | :---: |
-| ![GPS Permission](screenshots/gps-permission.png) | ![Home Screen](screenshots/home-screen.png) | ![Location Screen](screenshots/location-screen.png) |
+| ![User Login](docs/screenshots/01_login_screen.png) | ![Citizen Home](docs/screenshots/06_citizen_home_screen.png) | ![User Profile](docs/screenshots/14_user_profile_screen.png) |
 
-| Report Photo Capture | Report Preview Submit | Submission Confirmation |
+### 2. 4-Step Road Damage Reporting Flow
+| Step 1: Photo Capture | Step 2: GPS Permission | Step 2: Location Detected |
 | :---: | :---: | :---: |
-| ![Report Photo Capture](screenshots/report-photo-capture.png) | ![Report Preview Submit](screenshots/report-preview-submit.png) | ![Submission Confirmation](screenshots/submission-confirmation.png) |
+| ![Photo Capture](docs/screenshots/07_report_step1_photo.png) | ![GPS Permission](docs/screenshots/08_report_step2_gps_permission.png) | ![Location Detected](docs/screenshots/09_report_step2_location_detected.png) |
 
-| My Reports | Complaint Details | Notifications |
+| Step 3: Damage Details | Step 4: Preview & Submit | Report Submitted |
 | :---: | :---: | :---: |
-| ![My Reports](screenshots/my-reports.png) | ![Complaint Details](screenshots/complaint-details.png) | ![Notifications](screenshots/notifications.png) |
+| ![Damage Details](docs/screenshots/10_report_step3_damage_details.png) | ![Preview & Submit](docs/screenshots/11_report_step4_preview_submit.png) | ![Report Submitted](docs/screenshots/12_report_submitted_confirmation.png) |
 
-| User Profile | App Installation Scan | App Installation Complete |
+### 3. Reports History & Notifications
+| My Reports | Notifications |
+| :---: | :---: |
+| ![My Reports](docs/screenshots/13_my_reports_list.png) | ![Notifications](docs/screenshots/15_notifications_screen.png) |
+
+### 4. Admin Command Center, GIS Map & Dispatch
+| Admin Login | Admin Dashboard Overview | Admin Command Center |
 | :---: | :---: | :---: |
-| ![User Profile](screenshots/user-profile.png) | ![App Installation Scan](screenshots/app-installation-scan.png) | ![App Installation Complete](screenshots/app-installation-complete.png) |
+| ![Admin Login](docs/screenshots/16_admin_login_screen.png) | ![Admin Dashboard Overview](docs/screenshots/02_admin_dashboard_overview.png) | ![Admin Command Center](docs/screenshots/17_admin_command_center.png) |
 
-### Municipal Admin Command Center
-
-| Admin Login | Admin Dashboard | Admin Dashboard Overview |
+| Complaint Manager | GIS Damage Map | Active Reports Dashboard |
 | :---: | :---: | :---: |
-| ![Admin Login](screenshots/admin-login.png) | ![Admin Dashboard](screenshots/admin-dashboard.png) | ![Admin Dashboard Overview](screenshots/admin-dashboard-overview.png) |
+| ![Complaint Manager](docs/screenshots/18_admin_complaint_manager.png) | ![GIS Damage Map](docs/screenshots/19_gis_damage_map.png) | ![Active Reports Dashboard](docs/screenshots/22_active_reports_dashboard.png) |
 
-| Admin Dashboard KPIs | Admin Complaints List | Admin Review Complaint Left |
+| Repair Teams Management | User Management | Active GIS Map Pins |
 | :---: | :---: | :---: |
-| ![Admin Dashboard KPIs](screenshots/admin-dashboard-kpis.png) | ![Admin Complaints List](screenshots/admin-complaints-list.png) | ![Admin Review Complaint Left](screenshots/admin-review-complaint-left.png) |
+| ![Repair Teams](docs/screenshots/20_repair_teams_management.png) | ![User Management](docs/screenshots/21_user_management_screen.png) | ![Active GIS Map Pins](docs/screenshots/23_active_gis_map_pins.png) |
 
-| Admin Review Complaint Right | Admin Complaint Tracking | Admin Damage Map |
-| :---: | :---: | :---: |
-| ![Admin Review Complaint Right](screenshots/admin-review-complaint-right.png) | ![Admin Complaint Tracking](screenshots/admin-complaint-tracking.png) | ![Admin Damage Map](screenshots/admin-damage-map.png) |
-
-| Admin GIS Map View | Admin Repair Teams | Admin Users |
-| :---: | :---: | :---: |
-| ![Admin GIS Map View](screenshots/admin-gis-map-view.png) | ![Admin Repair Teams](screenshots/admin-repair-teams.png) | ![Admin Users](screenshots/admin-users.png) |
-
-| Admin Weekly Trend |
+| Review Complaint & Dispatch |
 | :---: |
-| ![Admin Weekly Trend](screenshots/admin-weekly-trend.png) |
-```[cite: 2]
+| ![Review Complaint & Dispatch](docs/screenshots/24_review_complaint_dispatch.png) |
+---
+
+## 🚀 Getting Started (Android Studio + Firebase)
+
+1. Clone or extract the project repository and open it in **Android Studio**.
+2. Create a Firebase project in the **Firebase Console** and enable:
+   * **Firebase Authentication**
+   * **Cloud Firestore**
+   * **Firebase Cloud Storage**
+3. Download `google-services.json` from Firebase and place it inside the `app/` directory.
+4. Enable Location/GPS and Camera permissions on your test Android device or emulator, sync Gradle, and run the app.
+
+---
+
+## 🎓 Academic Context
+
+Developed as a Mini Project for **MCA (Master of Computer Applications)** at **KIT's Institute of Management Education and Research (Autonomous), Kolhapur** (2026–2027).
