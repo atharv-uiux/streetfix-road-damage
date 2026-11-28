@@ -18,3 +18,7 @@ local.properties
 debug.keystore
 *-debug.log
 .idea/
+<secret-file-path>
+
+local.properties
+.env
