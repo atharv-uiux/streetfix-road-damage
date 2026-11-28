@@ -92,5 +92,3 @@ You can toggle between **Citizen View** and **Admin View** seamlessly at any tim
 | :---: |
 | ![Admin Weekly Trend](screenshots/admin-weekly-trend.png) |
 ```[cite: 2]
-
-`screenshots/` folder GitHub var push zala ahe ka, ki adhi folder push karaycha ahe?
