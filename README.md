@@ -62,42 +62,46 @@ Road infrastructure issues such as potholes, broken pavements, surface cracks, d
 ### 1. App Installation, Splash & Login
 | App Install (Scan) | App Install (Complete) | Splash Screen |
 | :---: | :---: | :---: |
-| ![App Install Scan](docs/screenshots/03_app_install_scan.png) | ![App Install Complete](docs/screenshots/04_app_install_complete.png) | ![Splash Screen](docs/screenshots/05_splash_screen.png) |
+| ![App Install Scan](screenshots/03_app_install_scan.png) | ![App Install Complete](screenshots/04_app_install_complete.png) | ![Splash Screen](screenshots/05_splash_screen.png) |
 
-| User Login | Citizen Home Screen | User Profile |
+| User Login (Screen 1) | User Login (Screen 2) | Citizen Home Screen |
 | :---: | :---: | :---: |
-| ![User Login](docs/screenshots/01_login_screen.png) | ![Citizen Home](docs/screenshots/06_citizen_home_screen.png) | ![User Profile](docs/screenshots/14_user_profile_screen.png) |
+| ![User Login Screen 1](screenshots/01_login_screen.png) | ![User Login Screen 2](screenshots/userlogin.jpeg) | ![Citizen Home](screenshots/06_citizen_home_screen.png) |
+
+| User Profile |
+| :---: |
+| ![User Profile](screenshots/14_user_profile_screen.png) |
 
 ### 2. 4-Step Road Damage Reporting Flow
 | Step 1: Photo Capture | Step 2: GPS Permission | Step 2: Location Detected |
 | :---: | :---: | :---: |
-| ![Photo Capture](docs/screenshots/07_report_step1_photo.png) | ![GPS Permission](docs/screenshots/08_report_step2_gps_permission.png) | ![Location Detected](docs/screenshots/09_report_step2_location_detected.png) |
+| ![Photo Capture](screenshots/07_report_step1_photo.png) | ![GPS Permission](screenshots/08_report_step2_gps_permission.png) | ![Location Detected](screenshots/09_report_step2_location_detected.png) |
 
 | Step 3: Damage Details | Step 4: Preview & Submit | Report Submitted |
 | :---: | :---: | :---: |
-| ![Damage Details](docs/screenshots/10_report_step3_damage_details.png) | ![Preview & Submit](docs/screenshots/11_report_step4_preview_submit.png) | ![Report Submitted](docs/screenshots/12_report_submitted_confirmation.png) |
+| ![Damage Details](screenshots/10_report_step3_damage_details.png) | ![Preview & Submit](screenshots/11_report_step4_preview_submit.png) | ![Report Submitted](screenshots/12_report_submitted_confirmation.png) |
 
 ### 3. Reports History & Notifications
 | My Reports | Notifications |
 | :---: | :---: |
-| ![My Reports](docs/screenshots/13_my_reports_list.png) | ![Notifications](docs/screenshots/15_notifications_screen.png) |
+| ![My Reports](screenshots/13_my_reports_list.png) | ![Notifications](screenshots/15_notifications_screen.png) |
 
 ### 4. Admin Command Center, GIS Map & Dispatch
 | Admin Login | Admin Dashboard Overview | Admin Command Center |
 | :---: | :---: | :---: |
-| ![Admin Login](docs/screenshots/16_admin_login_screen.png) | ![Admin Dashboard Overview](docs/screenshots/02_admin_dashboard_overview.png) | ![Admin Command Center](docs/screenshots/17_admin_command_center.png) |
+| ![Admin Login](screenshots/16_admin_login_screen.png) | ![Admin Dashboard Overview](screenshots/02_admin_dashboard_overview.png) | ![Admin Command Center](screenshots/17_admin_command_center.png) |
 
 | Complaint Manager | GIS Damage Map | Active Reports Dashboard |
 | :---: | :---: | :---: |
-| ![Complaint Manager](docs/screenshots/18_admin_complaint_manager.png) | ![GIS Damage Map](docs/screenshots/19_gis_damage_map.png) | ![Active Reports Dashboard](docs/screenshots/22_active_reports_dashboard.png) |
+| ![Complaint Manager](screenshots/18_admin_complaint_manager.png) | ![GIS Damage Map](screenshots/19_gis_damage_map.png) | ![Active Reports Dashboard](screenshots/22_active_reports_dashboard.png) |
 
 | Repair Teams Management | User Management | Active GIS Map Pins |
 | :---: | :---: | :---: |
-| ![Repair Teams](docs/screenshots/20_repair_teams_management.png) | ![User Management](docs/screenshots/21_user_management_screen.png) | ![Active GIS Map Pins](docs/screenshots/23_active_gis_map_pins.png) |
+| ![Repair Teams](screenshots/20_repair_teams_management.png) | ![User Management](screenshots/21_user_management_screen.png) | ![Active GIS Map Pins](screenshots/23_active_gis_map_pins.png) |
 
 | Review Complaint & Dispatch |
 | :---: |
-| ![Review Complaint & Dispatch](docs/screenshots/24_review_complaint_dispatch.png) |
+| ![Review Complaint & Dispatch](screenshots/24_review_complaint_dispatch.png) |
 ---
 
 ## 🚀 Getting Started (Android Studio + Firebase)
